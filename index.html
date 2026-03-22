@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TravelRankings</title>
+    <meta
+      name="description"
+      content="Rank trips head-to-head across food, nightlife, scenery, culture, value, and relaxation to build a travel profile."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">TravelRankings</p>
+          <h1>Turn past trips into a personal travel profile.</h1>
+          <p class="hero-text">
+            Add destinations you have visited, compare them head-to-head, and
+            watch your rankings sharpen across the factors you care about most.
+          </p>
+          <div class="hero-actions">
+            <button id="load-demo" class="secondary-button">Load demo data</button>
+            <button id="reset-data" class="ghost-button">Reset app</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <p class="hero-card-label">How it works</p>
+          <ol>
+            <li>Add places you have actually visited.</li>
+            <li>Pick winners in quick factor-by-factor matchups.</li>
+            <li>Review your overall rankings and generated traveler profile.</li>
+          </ol>
+        </div>
+      </header>
+
+      <main class="main-grid">
+        <section class="panel identity-panel">
+          <div class="panel-heading">
+            <p class="kicker">Profile setup</p>
+            <h2>Your traveler identity</h2>
+          </div>
+          <form id="identity-form" class="stack-form">
+            <label>
+              <span>Name</span>
+              <input id="profile-name" name="profileName" type="text" placeholder="Daniel" />
+            </label>
+            <label>
+              <span>Home base</span>
+              <input id="home-base" name="homeBase" type="text" placeholder="New York" />
+            </label>
+            <label>
+              <span>Travel style</span>
+              <input
+                id="travel-style"
+                name="travelStyle"
+                type="text"
+                placeholder="Weekend city breaks, food-first trips, etc."
+              />
+            </label>
+            <button type="submit" class="primary-button">Save identity</button>
+          </form>
+        </section>
+
+        <section class="panel places-panel">
+          <div class="panel-heading">
+            <p class="kicker">Trip log</p>
+            <h2>Add a destination</h2>
+          </div>
+          <form id="destination-form" class="stack-form">
+            <label>
+              <span>Destination</span>
+              <input id="destination-name" name="name" type="text" placeholder="Tokyo" required />
+            </label>
+            <div class="two-up">
+              <label>
+                <span>Country / region</span>
+                <input id="destination-region" name="region" type="text" placeholder="Japan" />
+              </label>
+              <label>
+                <span>Last visited</span>
+                <input id="destination-year" name="year" type="number" min="1900" max="2100" placeholder="2024" />
+              </label>
+            </div>
+            <label>
+              <span>Notes</span>
+              <textarea id="destination-notes" name="notes" rows="3" placeholder="Late-night ramen, neon streets, tiny jazz bars."></textarea>
+            </label>
+            <button type="submit" class="primary-button">Add destination</button>
+          </form>
+          <div class="places-header">
+            <p id="destination-count">0 destinations</p>
+          </div>
+          <div id="destination-list" class="destination-list empty-state">
+            Add at least two destinations to start ranking.
+          </div>
+        </section>
+
+        <section class="panel compare-panel">
+          <div class="panel-heading">
+            <p class="kicker">Ranking arena</p>
+            <h2>Compare your trips</h2>
+          </div>
+          <div class="factor-toolbar">
+            <label class="factor-select">
+              <span>Factor</span>
+              <select id="factor-select"></select>
+            </label>
+            <div id="comparison-progress" class="comparison-progress"></div>
+          </div>
+          <div id="comparison-stage" class="comparison-stage empty-state">
+            You need at least two destinations before comparisons can start.
+          </div>
+        </section>
+
+        <section class="panel profile-panel">
+          <div class="panel-heading">
+            <p class="kicker">Profile engine</p>
+            <h2>Your travel profile</h2>
+          </div>
+          <div id="weight-sliders" class="weight-sliders"></div>
+          <div id="profile-summary" class="profile-summary"></div>
+        </section>
+
+        <section class="panel leaderboard-panel">
+          <div class="panel-heading">
+            <p class="kicker">Leaderboard</p>
+            <h2>Overall rankings</h2>
+          </div>
+          <div id="leaderboard" class="leaderboard empty-state">
+            Rank a few matchups to generate the leaderboard.
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <template id="comparison-template">
+      <div class="comparison-card">
+        <button class="matchup-option" data-result="left">
+          <p class="matchup-region"></p>
+          <h3></h3>
+          <p class="matchup-notes"></p>
+          <span class="matchup-cta">Wins this round</span>
+        </button>
+        <div class="comparison-divider">
+          <span>VS</span>
+          <button class="ghost-button" data-result="tie" type="button">Tie</button>
+        </div>
+        <button class="matchup-option" data-result="right">
+          <p class="matchup-region"></p>
+          <h3></h3>
+          <p class="matchup-notes"></p>
+          <span class="matchup-cta">Wins this round</span>
+        </button>
+      </div>
+    </template>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
